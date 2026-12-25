@@ -31,8 +31,10 @@ jobs:
       - name: Copie de l'app web
         run: |
           mkdir -p android-app/www
-          rsync -a --exclude android-app --exclude .github --exclude .git --exclude sw.js --exclude '*.md' ./ android-app/www/
-          ls android-app/www | head
+          rsync -a --exclude android-app --exclude .github --exclude .git --exclude sw.js --exclude '*.md' \
+            --exclude '/Asmekti_Learn*' --exclude '/Asmekti_Guide*.pdf' --exclude '/Mascott_*.png' --exclude '/Avatars.png' --exclude '/Avatar_tenue.png' \
+            ./ android-app/www/   # anciennes pages, logos et guide : utiles sur le site, pas dans l'app (79 Mo)
+          ls android-app/www; du -sh android-app/www
       - name: Projet Android (Capacitor)
         working-directory: android-app
         run: |
